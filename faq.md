@@ -1,66 +1,88 @@
 ## Haskell_ML FAQ
 
-1. Why another Haskell machine learning library?
+1. [Why another Haskell machine learning library?](#why-another-haskell-machine-learning-library)
 
-    Before starting this project, I researched what was already available, looking for something that would help me avoid having to start from scratch. For one reason or another, none of the preexisting libraries were quite what I needed. What follows are my original notes on my reasons for rejecting each, listed in order of fit to my needs from best to worst:
+1. [Why Conal's *AD* library, rather than Ed's?](#why-conals-ad-library-rather-than-eds)
 
-    1. [grenade](https://github.com/HuwCampbell/grenade)
-        This one is most promissing, being based of Justin Le's work, which I just finished reading and which I used to take a first cut (See above.).
-        In fact, I may want to become more familiar with this one and consider making use of it, before I write anything else from scratch.
-        Note, however, these disadvantages:
+1. [Where is this headed?](#where-is-this-headed)
 
-        - The library is fairly large. Compared to my simple, one file alternative (_FCN.hs_), this may be intimidating.
-        And the goal is to set up a comfortable "first step" for people to experiment with a Haskell alternative to Python for machine learning.
+1. [How can I get involved?](#how-can-i-get-involved)
 
-        - It looks like the network type is intended to be fully specified, and redundantly so, in the client code.
-        For instance, here is an example offered, in the ReadMe:
+### Why another Haskell machine learning library?
 
-        ```haskell
-        type MNIST
-          = Network
-            '[ Convolution 1 10 5 5 1 1, Pooling 2 2 2 2, Relu
-             , Convolution 10 16 5 5 1 1, Pooling 2 2 2 2, FlattenLayer, Relu
-             , FullyConnected 256 80, Logit, FullyConnected 80 10, Logit]
-            '[ 'D2 28 28, 'D3 24 24 10, 'D3 12 12 10, 'D3 12 12 10
-             , 'D3 8 8 16, 'D3 4 4 16, 'D1 256, 'D1 256
-             , 'D1 80, 'D1 80, 'D1 10, 'D1 10]
+Before starting this project, I researched what was already available, looking for something that would help me avoid having to start from scratch. For one reason or another, none of the preexisting libraries were quite what I needed. What follows are my original notes on my reasons for rejecting each, listed in order of fit to my needs from best to worst:
 
-        randomMnist :: MonadRandom m => m MNIST
-        randomMnist = randomNetwork
-        ```
+1. [grenade](https://github.com/HuwCampbell/grenade)
+    This one is most promissing, being based on Justin Le's work, which I just finished reading and which I used to take a first cut.
+    In fact, I may want to become more familiar with this one and consider making use of it, before I write anything else from scratch.
+    Note, however, these disadvantages:
 
-        This would preclude the _existentially hidden types_ trick offered by Justin as a way to allow:
+    - The library is fairly large. Compared to my simple, one file alternative (_FCN.hs_), this may be intimidating.
+    And the goal is to set up a comfortable "first step" for people to experiment with a Haskell alternative to Python for machine learning.
 
-        - run time hidden structure determination, and
-        - structure agnostic serialization, for storage/retrieval of trained networks.
+    - It looks like the network type is intended to be fully specified, and redundantly so, in the client code.
+    For instance, here is an example offered, in the *ReadMe*:
 
-        I would, probably, end up having to supply a "shim" module, anyway, in order to gain back these two lost features.
-        And, since my _FCN.hs_ is complete at this point, anyway, I may as well just use it, perhaps taking the iris input data processing code from the _neural_ package (See, below.)
+    ```haskell
+    type MNIST
+      = Network
+        '[ Convolution 1 10 5 5 1 1, Pooling 2 2 2 2, Relu
+         , Convolution 10 16 5 5 1 1, Pooling 2 2 2 2, FlattenLayer, Relu
+         , FullyConnected 256 80, Logit, FullyConnected 80 10, Logit]
+        '[ 'D2 28 28, 'D3 24 24 10, 'D3 12 12 10, 'D3 12 12 10
+         , 'D3 8 8 16, 'D3 4 4 16, 'D1 256, 'D1 256
+         , 'D1 80, 'D1 80, 'D1 10, 'D1 10]
 
-    1. [neural](https://hackage.haskell.org/package/neural)  
-        This one has the following disadvantages:
+    randomMnist :: MonadRandom m => m MNIST
+    randomMnist = randomNetwork
+    ```
 
-        - It relies on the _pipes_ package, which Conal disproves of because it involves side effects and makes equational reasoning difficult.
-        - I've tried several times to engage the author, to no avail. So, I have concerns about his level of committment to support this package. (The last update to the Git repository was August 7, 2017.)
+    This would preclude the _existentially hidden types_ trick offered by Justin as a way to allow:
 
-        However, it does include an example specific to the _Iris Classification_ problem, which I've chosen as the context for my first cut.
-        So, it may be of some use, if only for parsing the input data.
+    - run time hidden structure determination, and
+    - structure agnostic serialization, for storage/retrieval of trained networks.
 
-    1. [Get a Brain](https://crypto.stanford.edu/~blynn/haskell/brain.html)
-        This one is really just a blog post containing some Haskell code. Its disadvantages include:
+    I would, probably, end up having to supply a "shim" module, anyway, in order to gain back these two lost features.
+    And, since my _FCN.hs_ is complete at this point, anyway, I may as well just use it, perhaps taking the iris input data processing code from the _neural_ package (See, below.)
 
-        - No Git repository to fork from, or act as a central hub for discussion, issue tracking, collaborations, etc.
-        - Its focus is on the _MNIST_ data set, which is more complicated than what Paritosh wants, as a first cut.
-        - The code is written in a rather adhoc-ish manner. I suspect the _grenade_ code will make a much better starting point, given its type richness and use of dependent type techniques, ala Justin Le.
+1. [neural](https://hackage.haskell.org/package/neural)  
+    This one has the following disadvantages:
 
-    1. [Fully Connected Neural Network Algorithms](http://andrew.gibiansky.com/blog/machine-learning/fully-connected-neural-networks/)
-        This one offers no actual code. However, I should mention it in my report, as a general reference, because it goes into a fair amount of detail about an alternative to calculating the Hessian matrix, for including second order differentials in the training algorithm.
+    - It relies on the _pipes_ package, which means it involves side effects and makes equational reasoning difficult.
+    - I've tried several times to engage the author, to no avail. So, I have concerns about his level of committment to support this package. (The last update to the Git repository was August 7, 2017.)
 
-    1. [Naive Convolution in Haskell](https://www.blaenkdenum.com/posts/naive-convolution-in-haskell/)
-        This one isn't specific to machine learning.
-        However, it is of interest, due to its in depth treatise of optimizing convolution in Haskell.
+    However, it does include an example specific to the _Iris Classification_ problem, which I've chosen as the context for my first cut.
+    So, it may be of some use, if only for parsing the input data.
 
-1. Why Conal's *AD* library, rather than Ed's?
+1. [Get a Brain](https://crypto.stanford.edu/~blynn/haskell/brain.html)
+    This one is really just a blog post containing some Haskell code. Its disadvantages include:
 
-1. Where is this headed?
+    - No Git repository to fork from, or act as a central hub for discussion, issue tracking, collaborations, etc.
+    - Its focus is on the _MNIST_ data set, which is more complicated than what I want, as a first cut.
+    - The code is written in a rather adhoc-ish manner. I suspect the _grenade_ code will make a much better starting point, given its type richness and use of dependent type techniques, ala Justin Le.
 
+1. [Fully Connected Neural Network Algorithms](http://andrew.gibiansky.com/blog/machine-learning/fully-connected-neural-networks/)
+    This one offers no actual code. However, I should mention it in my report, as a general reference, because it goes into a fair amount of detail about an alternative to calculating the Hessian matrix, for including second order differentials in the training algorithm.
+
+1. [Naive Convolution in Haskell](https://www.blaenkdenum.com/posts/naive-convolution-in-haskell/)
+    This one isn't specific to machine learning.
+    However, it is of interest, due to its in depth treatise of optimizing convolution in Haskell.
+
+### Why Conal's *AD* library, rather than Ed's?
+
+Certainly, not because Ed's library isn't an excellent solution for doing automatic differentiation.
+It is. However, Conal's is expressed using a purely categorical vocabulary, and implemented using his categorical compilation plugin for GHC. And this yields several advantages:
+
+1. We're able to build up new objective functions, using just a few very well vetted building blocks, all of which come from Category Theory. And, because of the simple method of construction, we're left with a large degree of confidence that our new function has been differentiated correctly, despite its complexity.
+
+1. We're able to target different implementations (i.e. - CPU, GPU, FPGA, etc.) with no change to the source code, thanks to Conal's categorical compilation GHC plugin. This allows us to employ new forms of coprocessing/acceleration (some of which may be highly parallel in nature) with very little (if any) impact to our originally captured design intent.
+
+### Where is this headed?
+
+The answer to the previous question gives a hint: we're looking towards targeting various forms of hardware coprocessing/acceleration methodologies, using the same source code for all. We'll do this, simply by targeting a different category when compiling.
+Taking this the next obvious step, one can imagine implementing automatic design partitioning between CPU and either a GPU or FPGA based coprocessor, wherein several different partitioning boundaries can be tried without having to change the source code!
+
+### How can I get involved?
+
+Clone this repository (and, perhaps, `conal/concat`, as well), start poking around, and contact us with your questions, comments, ideas, rants, pull requests, etc.
+We're doing this as an open source, public domain project for a reason; we want you to be involved! :)
