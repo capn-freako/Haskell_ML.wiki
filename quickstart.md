@@ -4,9 +4,9 @@ To get up and running with *Haskell_ML* right now, follow these steps in order:
 
 1. Clone this repository to your machine, by:
 
-    1. Clicking on the `<> Code` link, above left.
+    1. Right-clicking on the `<> Code` link, above left, and selecting *Open in new tab*.
 
-    1. Clicking on the `Clone or download` button, then on the *copy link* button:
+    1. In that new tab, clicking on the `Clone or download` button, then on the *copy link* button:
 
         ![Cloning screen shot](img/cloning.png)
 
