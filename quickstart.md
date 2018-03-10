@@ -203,3 +203,137 @@ To get up and running with *Haskell_ML* right now, follow these steps in order:
             |0________________  40________________  80________________ 120>
 
     ```
+
+1. If that worked, try running the *ConCat* version:
+
+    `stack exec iris-concat`
+
+    This will test your successful downloading, building, and linkage to [Conal's *ConCat* library](https://github.com/conal/concat), which provides an exciting new approach to doing automatic differentiation, as well as many other things.
+
+    Use the example terminal session, below, to assist you in responding to prompts and verifying correct behavior.
+
+    ```
+    Davids-Air-2:Haskell_ML dbanas$ stack exec iris-concat
+    Learning rate?
+    0.05
+    Number of epochs?
+    120
+    Reading in data...
+    Done.
+    Test accuracy: 0.9666666666666667
+    Training accuracy:
+            ^
+     9.8e-1 |                          *********** **********************
+            |                 *********           *                      
+            |             ****                                           
+            |           **                                               
+            |          *                                                 
+            | *********                                                  
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+     3.3e-1 |*                                                           
+            |0________________  40________________  80________________ 121>
+
+    Average variance in layer 1 weights:
+            ^
+     8.3e-4 |     *                                                      
+            |      *                                                     
+            |    *                                                       
+            |                                                            
+            |       *                                                    
+            |   *                                                        
+            |        *                                                   
+            |  *                                                         
+            |**       *                                                  
+            |          **             **********************             
+     2.7e-5 |            *************                      *************
+            |0________________  40________________  80________________ 120>
+
+    Average variance in layer 2 weights:
+            ^
+     1.3e-3 |     *                                                      
+            |    * *                                                     
+            |                                                            
+            |                                                            
+            |   *   *                                                    
+            |                                                            
+            |* *     *                                                   
+            | *                                                          
+            |         *                                                  
+            |          ****        **********************                
+     2.2e-5 |              ********                      ****************
+            |0________________  40________________  80________________ 120>
+
+    Average variance in layer 3 weights:
+            ^
+     5.7e-3 |*                                                           
+            |                                                            
+            |                                                            
+            |     **                                                     
+            |                                                            
+            |    *  *                                                    
+            |        *                                                   
+            |   *                                                        
+            |  *      **                 *********                       
+            | *         *****************         *********              
+     1.2e-4 |                                              **************
+            |0________________  40________________  80________________ 120>
+
+
+    Average variance in layer 1 biases:
+            ^
+     3.3e-4 |     *                                                      
+            |    *                                                       
+            |      *                                                     
+            |                                                            
+            |   *                                                        
+            |       *                        ***                         
+            |  *                         ****   ****                     
+            |        *                ***           ***                  
+            | *       *        *******                 ***               
+            |*         ********                           *******        
+     3.4e-5 |                                                    ********
+            |0________________  40________________  80________________ 120>
+
+    Average variance in layer 2 biases:
+            ^
+     1.2e-3 |*                                                           
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+            |   **                                                       
+            |  *  *                                                      
+            | *    *                                                     
+            |                                                            
+            |       **         ***************                           
+     3.1e-6 |         *********               ***************************
+            |0________________  40________________  80________________ 120>
+
+    Average variance in layer 3 biases:
+            ^
+     2.2e-2 |*                                                           
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+            |                                                            
+     2.4e-5 | ***********************************************************
+            |0________________  40________________  80________________ 120>
+    ```
+
+That's it! If you've made it this far, you're right on track and ready to start experimenting on your own. :)
+
+Suggestions for further exploration:
+
+- Explore [the code](https://github.com/capn-freako/Haskell_ML).
+
+- Check [the FAQ](faq).
+
+- Explore [Conal's _ConCat_ repository](https://github.com/conal/concat).
