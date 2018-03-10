@@ -1,1 +1,1 @@
-Haskell_ML by David Banas
+*Haskell_ML* by David Banas; Copyright &copy; 2018.
