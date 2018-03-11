@@ -76,6 +76,7 @@ Certainly, not because Ed's library isn't an excellent solution for doing automa
 It is. However, Conal's is expressed using a *purely categorical vocabulary* and implemented using his [categorical compilation plugin for GHC](https://github.com/conal/concat). And this approach yields several advantages:
 
 1. We're able to build up new objective functions using standard Haskell types, as opposed to just those types available through some library API. And, because of the simple and correct-by-construction (calculated) implementation, we're left with a large degree of confidence that our new function has been differentiated correctly, despite its complexity.
+(See [Conal's paper](http://conal.net/papers/essence-of-ad/).)
 
 1. We're able to target different implementations (i.e. - CPU, GPU, FPGA, etc.) with no change to the source code, thanks to Conal's categorical compilation GHC plugin. This ability allows us to employ new forms of coprocessing/acceleration (some of which may be highly parallel in nature) with very little (if any) impact to our originally captured design intent.
 
