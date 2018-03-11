@@ -10,7 +10,7 @@
 
 ### Why another Haskell machine learning library?
 
-Before starting this project, I researched what was already available, looking for something that would help me avoid having to start from scratch. For one reason or another, none of the preexisting libraries were quite what I needed. What follows are my original notes on my reasons for rejecting each, listed in order of fit to my needs from best to worst:
+Before starting this project I researched what was already available, looking for something that would help me avoid having to start from scratch. For one reason or another, none of the preexisting libraries were quite what I needed. What follows are my original notes on my reasons for rejecting each, listed in order of fit to my needs from best to worst:
 
 1. [grenade](https://github.com/HuwCampbell/grenade)
     This library is most promissing, being based on Justin Le's work, which I just finished reading and which I used to take a first cut.
