@@ -43,7 +43,7 @@ Before starting this project I researched what was already available, looking fo
     - structure agnostic serialization, for storage/retrieval of trained networks.
 
     I would, probably, end up having to supply a "shim" module, anyway, in order to gain back these two lost features.
-    And, since my _FCN.hs_ is complete at this point anyway, I may as well just use it, perhaps taking the iris input data processing code from the _neural_ package (See, below.)
+    And, since my _FCN.hs_ is complete at this point anyway, I may as well just use it, perhaps taking the iris input data processing code from the _neural_ package (See below.)
 
 1. [neural](https://hackage.haskell.org/package/neural)  
     This library has the following disadvantages:
