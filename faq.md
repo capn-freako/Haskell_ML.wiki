@@ -6,6 +6,8 @@
 
 1. [Where is this project headed?](#where-is-this-project-headed)
 
+1. [How stable is this software?](#how-stable-is-this-software)
+
 1. [How can I get involved?](#how-can-i-get-involved)
 
 ### Why another Haskell machine learning library?
@@ -84,6 +86,12 @@ It is. However, Conal's is expressed using a *purely categorical vocabulary* and
 
 The answer to the previous question gives a hint: we're looking towards targeting various forms of hardware coprocessing/acceleration methodologies, using the same source code for all. We'll achieve this goal simply by targeting a different category when compiling.
 Taking this approach the next obvious step, one can imagine implementing automatic design partitioning between CPU and either a GPU or FPGA based coprocessor, wherein several different partitioning boundaries can be tried without having to change the source code!
+
+### How stable is this software?
+
+Both this library and the *ConCat* library upon which it depends are still very experimental.
+Indeed, the GHC plugin that makes categorical compilation possible often breaks when presented with new and before untried coding styles.
+However, we believe that the benefits of categorical compilation make enduring the adolescent phase of the plugin well worthwhile and hope that you agree.
 
 ### How can I get involved?
 
