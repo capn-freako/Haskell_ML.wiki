@@ -75,9 +75,9 @@ To get up and running with *Haskell_ML* right now, follow these steps in order:
 
     `stack exec iris`
 
-    Use the example terminal session, below, to guide you in responding to the prompts and verifying the correctness of your output.
+    Use the example terminal session below to guide you in responding to the prompts and verifying the correctness of your output.
 
-    **Note:** Your output doesn't need to match that, below, exactly, in order to be correct, but it should be similar.
+    **Note:** Your output doesn't need to exactly match that below in order to be correct, but it should be similar.
 
     ```
     Davids-Air-2:Haskell_ML dbanas$ stack exec iris
@@ -210,7 +210,7 @@ To get up and running with *Haskell_ML* right now, follow these steps in order:
 
     This will test your successful downloading, building, and linkage to [Conal's *ConCat* library](https://github.com/conal/concat), which provides an exciting new approach to doing automatic differentiation, as well as many other things.
 
-    Use the example terminal session, below, to assist you in responding to prompts and verifying correct behavior.
+    Use the example terminal session below to assist you in responding to prompts and verifying correct behavior.
 
     ```
     Davids-Air-2:Haskell_ML dbanas$ stack exec iris-concat
@@ -328,7 +328,7 @@ To get up and running with *Haskell_ML* right now, follow these steps in order:
             |0________________  40________________  80________________ 120>
     ```
 
-That's it! If you've made it this far, you're right on track and ready to start experimenting on your own. :)
+That's it! If you've made it this far you're right on track and ready to start experimenting on your own. :)
 
 Suggestions for further exploration:
 
